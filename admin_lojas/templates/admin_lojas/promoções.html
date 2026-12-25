@@ -1,0 +1,68 @@
+{% extends 'admin_lojas/base.html'%}
+
+{% block conteudo %}
+<div class="content-header" style="margin-bottom: 25px;">
+    <h1>Produtos em Promoção</h1>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome do Produto</th>
+                    <th>Loja</th>
+                    <th>Preço Original</th>
+                    <th>Preço Promocional</th>
+                    <th>Destaque</th>
+                    <th style="text-align: center;">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for admin in promocoes %}
+                <tr>
+                    <td>{{ admin.produto.id }}</td>
+                    <td>{{ admin.produto.nome }}</td>
+                    <td>{{ admin.produto.loja.nome }}</td>
+                    <td>R$ {{ admin.produto.preco|floatformat:2 }}</td>
+                    <td>
+                        <form method="POST" action="{% url 'set_preco_promocional' admin.produto.id %}" style="display: inline-flex; gap: 8px; align-items: center;">
+                            {% csrf_token %}
+                            <input type="number" name="preco_promocional" value="{{ admin.preço_promocional|default:'' }}" step="0.01" min="0" style="width: 120px; padding: 6px; border: 1px solid var(--border-color); border-radius: 4px;">
+                            <button type="submit" class="btn btn-primary" style="padding: 6px 12px; font-size: 0.85rem;">Salvar</button>
+                        </form>
+                    </td>
+                    <td style="text-align: center;">
+                        <form method="POST" action="{% url 'toggle_destaque' admin.produto.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-edit" style="padding: 4px 8px; font-size: 1rem;" title="{% if admin.destaque %}Remover destaque{% else %}Marcar destaque{% endif %}">
+                                {% if admin.destaque %}★{% else %}☆{% endif %}
+                            </button>
+                        </form>
+                    </td>
+                    <td style="text-align: center;">
+                        <form method="POST" action="{% url 'aplicar_promocao' admin.produto.id %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-edit" style="background: #27ae60; padding: 5px 10px;" title="Aplicar preço promocional ao produto">
+                                Aplicar
+                            </button>
+                        </form>
+                        <form method="POST" action="{% url 'toggle_promocao' admin.produto.id %}" style="display: inline; margin-left: 5px;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-edit" style="background: #e74c3c; padding: 5px 10px;" title="Remover da promoção">
+                                Remover
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 40px; color: #999;">Nenhum produto em promoção.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

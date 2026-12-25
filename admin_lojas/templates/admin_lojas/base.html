@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Produtos</title>
+    <style>
+        /* --- RESET E VARIÁVEIS RESISTENTES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-shadow: border-box;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-color: #f4f6f9;
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --border-color: #e0e0e0;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- PAINEL SUPERIOR (TOPBAR) --- */
+        .topbar {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .topbar .logo {
+            font-size: 1.25rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .topbar .user-info {
+            font-size: 0.95rem;
+        }
+
+        /* --- ESTRUTURA PRINCIPAL --- */
+        .container {
+            display: flex;
+            margin-top: 60px; /* Deslocamento devido à barra superior fixa */
+            flex: 1;
+        }
+
+        /* --- PAINEL LATERAL (SIDEBAR) --- */
+        .sidebar {
+            background-color: #ffffff;
+            width: 240px;
+            position: fixed;
+            top: 60px;
+            bottom: 0;
+            left: 0;
+            border-right: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            padding: 15px 20px;
+            color: #555;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #f0f2f5;
+            color: var(--accent-color);
+        }
+
+        .sidebar ul li a.active {
+            background-color: #e8f4fd;
+            color: var(--accent-color);
+            border-left: 4px solid var(--accent-color);
+            padding-left: 16px;
+        }
+
+        /* --- CENTRO (CONTEÚDO PRINCIPAL) --- */
+        .main-content {
+            margin-left: 240px; /* Empurra o conteúdo para o lado da sidebar */
+            flex: 1;
+            padding: 30px;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .content-header h1 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+        }
+
+        /* --- BOTÕES --- */
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--text-light);
+        }
+
+        .btn-edit {
+            background-color: #f39c12;
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+
+        .btn-delete {
+            background-color: var(--danger-color);
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+
+        /* --- TABELA DE PRODUTOS --- */
+        .card {
+            background-color: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #666;
+            padding: 15px;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #fcfcfc;
+        }
+
+        /* --- BADGES (ETIQUETAS DE ESTOQUE) --- */
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .badge-success {
+            background-color: #e8f8f5;
+            color: var(--success-color);
+        }
+
+        .badge-danger {
+            background-color: #fdedec;
+            color: var(--danger-color);
+        }
+
+        /* --- RESPONSIVIDADE PURA --- */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+            .sidebar ul li a span {
+                display: none; /* Esconde o texto dos links em telas menores */
+            }
+            .sidebar ul li a {
+                text-align: center;
+                font-size: 1.2rem;
+            }
+            .main-content {
+                margin-left: 70px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Painel Superior (Topbar) -->
+    <header class="topbar">
+        <div class="logo">AdminPainel</div>
+        <div class="user-info">
+            Olá, <strong>{{ request.session.usuario_nome|default:"Administrador" }}</strong>
+            {% if request.session.loja_nome %}
+                | Loja: <strong>{{ request.session.loja_nome }}</strong>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Painel Lateral (Sidebar) -->
+        <aside class="sidebar">
+            <nav>
+                <ul>
+            <!-- links para as url's das views, selecionar, e formatar os dados -->
+                    <li><a href="{% url 'admin_dashboard' %}"><span>📊 Dashboard</span></a></li>
+                    <li><a href="{% url 'admin_produtos' %}" class="active"><span>📦 Produtos</span></a></li>
+                    <li><a href="{% url 'admin_promoções' %}"><span>👥 Clientes</span></a></li>
+                    <li><a href="{% url 'admin_vendas' %}"><span>📈 Vendas</span></a></li>
+                    <li><a href="{% url 'admin_usuarios' %}"><span>📈 Usuarios</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Centro (Conteúdo Principal) -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Gerenciamento de Produtos</h1>
+                <a href="#" class="btn btn-primary">+ Novo Produto</a>
+            </div>
+
+            <!-- Card com a Tabela -->
+            <div class="card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome do Produto</th>
+                                <th>Preço</th>
+                                <th>Estoque</th>
+                                <th style="text-align: center;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% block conteudo %}
+                           
+                            {% endblock %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+</body>
+</html>

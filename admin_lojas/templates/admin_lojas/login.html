@@ -1,0 +1,28 @@
+<!-- seu_app/templates/login.html -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Sistema</title>
+</head>
+<body>
+    <div style="max-width: 300px; margin: 100px auto; text-align: center;">
+        <h2>Acesso ao Painel</h2>
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                <div style="color: red; margin-bottom: 10px;">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <p>{{ form.nome }}</p>
+            <p>{{ form.senha }}</p>
+            
+            <button type="submit" style="width: 100%;">Entrar</button>
+        </form>
+    </div>
+</body>
+</html>

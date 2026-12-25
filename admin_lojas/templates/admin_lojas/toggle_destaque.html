@@ -1,0 +1,45 @@
+{% extends 'admin_lojas/base.html'%}
+
+{% block conteudo %}
+<div class="content-header" style="margin-bottom: 25px;">
+    <h1>Destaque do Produto</h1>
+    <a href="{% url 'admin_produtos' %}" class="btn" style="background: #95a5a6;">Voltar</a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome do Produto</th>
+                    <th>Loja</th>
+                    <th>Preço</th>
+                    <th>Destaque Atual</th>
+                    <th style="text-align: center;">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ produto.id }}</td>
+                    <td>{{ produto.nome }}</td>
+                    <td>{{ produto.loja.nome }}</td>
+                    <td>R$ {{ produto.preco|floatformat:2 }}</td>
+                    <td>
+                        {% if admin_obj.destaque %}<span class="badge badge-success">Sim</span>{% else %}<span class="badge badge-danger">Não</span>{% endif %}
+                    </td>
+                    <td style="text-align: center;">
+                        <form method="POST" action="{% url 'toggle_destaque' produto.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="produto_id" value="{{ produto.id }}">
+                            <button type="submit" class="btn btn-primary" style="padding: 6px 12px;">
+                                {% if admin_obj.destaque %}Remover Destaque{% else %}Marcar Destaque{% endif %}
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

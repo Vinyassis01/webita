@@ -1,0 +1,203 @@
+/* Container do Grid */
+.produtos-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: sans-serif;
+}
+
+.bento-produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colunas no mobile para aproveitar espaço */
+    gap: 16px;
+}
+
+/* Estilo Base do Card de Produto */
+.produto-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.produto-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.08);
+}
+
+/* Área da Imagem */
+.produto-imagem-wrapper {
+    position: relative;
+    width: 100%;
+    height: 180px; /* Altura padrão para os cards menores */
+    background-color: #f8fafc;
+}
+
+.produto-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Badge de Promoção */
+.badge-promo {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: #ef4444;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+/* Informações do Produto */
+.produto-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.produto-nome {
+    font-size: 1rem;
+    color: #1e293b;
+    margin: 0 0 8px 0;
+    font-weight: 500;
+}
+
+.produto-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.produto-preco {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+/* Botão de Compra Rápida */
+.btn-adicionar {
+    background: #000000;
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.btn-adicionar:hover {
+    background: #4f46e5; /* Muda para a cor do e-commerce no hover */
+}
+
+/* Mensagem de grid vazio */
+.sem-produtos {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: #64748b;
+}
+
+/* --- REGRAS DO BENTO GRID (Desktop) --- */
+@media (min-width: 768px) {
+    .bento-produtos-grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 colunas no Desktop */
+    }
+
+    /* Regra de Assimetria 1: O primeiro produto da lista sempre fica gigante (Destaque principal) */
+    .produto-card:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+    .produto-card:nth-child(1) .produto-imagem-wrapper {
+        height: 380px; /* Imagem maior para o destaque */
+    }
+
+    /* Regra de Assimetria 2: O quinto produto da lista fica largo (Horizontal) */
+    .produto-card:nth-child(5) {
+        grid-column: span 2;
+    }
+    
+    /* Se você preferir controlar pelo banco de dados em vez da posição física, 
+       a classe '.produto-destaque' abaixo faz o item ocupar 2 colunas: */
+    .produto-card.produto-destaque {
+        grid-column: span 2;
+        background: #f8fafc; /* Um fundo sutilmente diferente */
+    }
+
+    /* --- BENTO GRID AJUSTES PARA MULTIPLOS SETORES --- */
+    /* Tag da loja dentro do card */
+    .loja-tag {
+        font-size: 0.7rem;
+        color: var(--primary-color);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    /* Imagem dos cards grandes (destaque) mais alta */
+    .produto-card.produto-destaque .produto-imagem-wrapper {
+        height: 300px;
+    }
+
+    /* Badge PROMO reposicionada para cards grandes */
+    .produto-card.produto-destaque .badge-promo {
+        top: 16px;
+        left: 16px;
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+
+    /* Garantir que o nome do produto nao quebre o layout */
+    .produto-nome {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* Espaçamento entre sections de setor */
+    .setor-section {
+        margin-bottom: 48px;
+    }
+
+    .setor-titulo {
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        margin: 0 0 16px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--accent-color);
+        display: inline-block;
+    }
+
+    @media (max-width: 767px) {
+        .bento-produtos-grid {
+            grid-template-columns: 1fr; /* 1 coluna no mobile */
+        }
+        /* No mobile, cards destaque ocupam largura total */
+        .produto-card.produto-destaque {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+        .produto-card.produto-destaque .produto-imagem-wrapper {
+            height: 200px;
+        }
+    }
+}

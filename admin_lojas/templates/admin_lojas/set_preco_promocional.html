@@ -1,0 +1,47 @@
+{% extends 'admin_lojas/base.html'%}
+
+{% block conteudo %}
+<div class="content-header" style="margin-bottom: 25px;">
+    <h1>Preço Promocional</h1>
+    <a href="{% url 'admin_produtos' %}" class="btn" style="background: #95a5a6;">Voltar</a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome do Produto</th>
+                    <th>Loja</th>
+                    <th>Preço Normal</th>
+                    <th>Preço Promocional Atual</th>
+                    <th style="text-align: center;">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ produto.id }}</td>
+                    <td>{{ produto.nome }}</td>
+                    <td>{{ produto.loja.nome }}</td>
+                    <td>R$ {{ produto.preco|floatformat:2 }}</td>
+                    <td>
+                        {% if admin_obj.preço_promocional %}R$ {{ admin_obj.preço_promocional|floatformat:2 }}{% else %}<span class="badge badge-danger">Não definido</span>{% endif %}
+                    </td>
+                    <td style="text-align: center;">
+                        <form method="POST" action="{% url 'set_preco_promocional' produto.id %}">
+                            {% csrf_token %}
+                            {{ form.produto_id }}
+                            <div style="display: flex; gap: 8px; align-items: center; justify-content: center;">
+                                <label for="preco_promocional" style="margin-bottom: 0; font-size: 0.85rem;">Novo preço (R$):</label>
+                                <input type="number" name="preco_promocional" id="preco_promocional" step="0.01" min="0" value="{{ admin_obj.preço_promocional|default:'' }}" style="width: 110px; padding: 6px; border: 1px solid var(--border-color); border-radius: 4px;">
+                                <button type="submit" class="btn btn-primary" style="padding: 6px 12px; font-size: 0.85rem;">Salvar</button>
+                            </div>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

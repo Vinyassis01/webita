@@ -1,0 +1,30 @@
+{% extends 'page.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>produtos em setores e lojas</title>
+</head>
+<body>
+    {% block body %}
+    <main>
+        {% for item in objetos %}
+        <section>
+            <h4>{{item.setor}}</h4>
+            {% for i in item %}
+            <div>
+                <ul>
+                    <li>{{ item.nome_do_produto }} - R$ {{ item.preco }}</li>
+                    {% empty %}
+                    <li>Nenhum produto encontrado para esta loja.</li>
+                 </ul>
+            </div>
+            {% endfor %}
+        </section>
+        {% endfor %}
+    </main>
+    {% endblock body %}
+</body>
+</html>

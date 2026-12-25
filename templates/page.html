@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR"> 
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+	<link rel="stylesheet" type="text/css" href="{% static 'css/setores.css' %}">
+	<link rel="stylesheet" type="text/css" href="{% static 'css/produtos.css' %}">
+	<title>Itabirinha E-commerce</title>
+</head> 
+<body>
+	<header class="header-container">
+		<div class="header-top">
+			<!-- Logo / Home Link -->
+			<a href="{% url 'home' %}" class="logo-link">
+				<img class="header_img" src="{% static 'imagens/itabirinha-header.jpeg' %}" alt="Logo">
+			</a>
+
+			<!-- Caixa de Pesquisa Moderna -->
+			<form action="{% url 'lojas' %}" method="GET" class="search-form">
+				<div class="search-wrapper">
+					<input 
+						type="text" 
+						name="lojas" 
+						placeholder="Buscar por lojas ou produtos..." 
+						aria-label="Buscar"
+						required
+					>
+					<button type="submit" class="search-btn">
+						🔍
+					</button>
+				</div>
+			</form>
+		</div>
+
+		<!-- Links de Navegação em Estilo Pílula -->
+		<nav class="nav-setores">
+			<a href="{% url 'home' %}" class="nav-link active">Home</a>
+			<a href="{% url 'setores' %}?setor=mercado" class="nav-link">Mercado</a>
+			<a href="{% url 'setores' %}?setor=padaria" class="nav-link">Padaria</a>
+			<a href="{% url 'setores' %}?setor=Açougue" class="nav-link">Açougue</a>
+			<a href="{% url 'setores' %}?setor=Hortifruti" class="nav-link">Hortifruti</a>
+			<a href="{% url 'setores' %}?setor=Roupas" class="nav-link">Roupas</a>
+			
+		</nav>
+		<nav class="nav-setores">
+			<a href="{% url 'setores' %}?setor=Farmácia" class="nav-link">Farmácia</a>
+			<a href="{% url 'setores' %}?setor=Material de Construção" class="nav-link">Material de Construção</a>
+			<a href="{% url 'setores' %}?setor=Eletrônicos" class="nav-link">Eletrônicos</a>
+			<a href="{% url 'setores' %}?setor=Auto Peças" class="nav-link">Auto Peças</a>
+			<a href="{% url 'setores' %}?setor=Pet Shop" class="nav-link">Pet Shop</a>
+			<a href="{% url 'setores' %}?setor=Agropecuária" class="nav-link">Agropecuária</a>
+		</nav>
+	</header>
+
+	<main class="conteudo-principal">
+		{% block body %}
+		{% endblock body %}
+	</main>
+
+	<footer class="footer">
+		<p>&copy; 2026 Itabirinha E-commerce. Todos os direitos reservados.</p>
+	</footer>
+</body>
+</html>

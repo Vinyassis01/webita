@@ -1,0 +1,37 @@
+{% extends 'page.html' %}
+{% load static %}
+
+{% block body %}
+<main class="produtos-container">
+    <div class="bento-produtos-grid">
+    {% for item in produtos %}
+        <!-- O loop cria os cards. Usaremos CSS para fazer alguns deles ficarem maiores -->
+        <div class="produto-card {% if item.promocao %}produto-destaque{% endif %}">
+            
+            <div class="produto-imagem-wrapper">
+                <!-- Substitua pelo campo real de imagem do seu model quando tiver (ex: item.imagem.url) -->
+                <img src="https://picsum.photos{{ forloop.counter }}" alt="{{ item.nome }}" class="produto-img">
+                {% if item.promocao %}
+                    <span class="badge-promo">PROMO</span>
+                {% endif %}
+            </div>
+
+            <div class="produto-info">
+                <h3 class="produto-nome">{{ item.nome }}</h3>
+                <div class="produto-meta">
+                    <p class="produto-preco">R$ {{ item.preco }}</p>
+                    <button class="btn-adicionar" title="Adicionar ao carrinho">
+                        +
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    {% empty %}
+        <div class="sem-produtos">
+            <p>Nenhum produto encontrado para esta loja. 🌟</p>
+        </div>
+    {% endfor %} 
+    </div>
+</main>
+{% endblock body %}

@@ -1,0 +1,59 @@
+{% extends 'page.html' %} 
+{% load static %}
+
+{% block body %}
+<main class="setores-container">
+  {% if not home %}
+    <div class="sem-produtos">
+      <p>Nao temos lojas cadastradas ainda.</p>
+    </div>
+  {% else %}
+    {% for secao in home %}
+      <section class="setor-section" style="margin-bottom: 48px;">
+        <div class="setor-header" style="margin-bottom: 20px;">
+          <h2 class="setor-titulo">{{ secao.setor }}</h2>
+        </div>
+
+        <!-- Bento Grid: cards grandes (destaque) e pequenos misturados -->
+        <div class="bento-produtos-grid">
+          {% for item_loja in secao.lojas %}
+            {% for produto in item_loja.produtos %}
+              <div class="produto-card {% if produto.produtos_admin.first and produto.produtos_admin.first.promocao %}produto-destaque{% endif %}">
+                <div class="produto-imagem-wrapper">
+                  {% with "imagens/lojas/produtos/"|add:produto.loja.setor|add:"/"|add:produto.nome|lower|add:".png" as caminho_produto %}
+                    <img src="{% static caminho_produto %}" alt="{{ produto.nome }}" class="produto-img">
+                  {% endwith %}
+                  {% if produto.produtos_admin.first and produto.produtos_admin.first.promocao %}
+                    <span class="badge-promo">PROMO</span>
+                  {% endif %}
+                </div>
+
+                <div class="produto-info">
+                  <div class="loja-tag" style="font-size: 0.75rem; color: var(--primary-color); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">
+                    {{ item_loja.loja.nome }}
+                  </div>
+                  <h3 class="produto-nome">{{ produto.nome }}</h3>
+                  <div class="produto-meta">
+                    <p class="produto-preco">R$ {{ produto.preco|floatformat:2 }}</p>
+                    <button class="btn-adicionar" title="Adicionar ao carrinho">+</button>
+                  </div>
+                </div>
+              </div>
+            {% empty %}
+              <!-- Se a loja nao tem produtos, nao renderiza card vazio no bento -->
+            {% endfor %}
+          {% empty %}
+            <div style="grid-column: 1 / -1; color: #999; text-align: center; padding: 40px;">
+              Nenhuma loja neste setor.
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% empty %}
+      <div class="sem-produtos">
+        <p>Nao temos setores cadastrados.</p>
+      </div>
+    {% endfor %}
+  {% endif %}
+</main>
+{% endblock body %}

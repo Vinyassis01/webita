@@ -1,0 +1,163 @@
+/* Reset Sutil e Variáveis globais */
+:root {
+	--bg-card: #ffffff;
+	--border-color: #e2e8f0;
+	--text-primary: #1e293b;
+	--primary-color: #4f46e5;
+	--radius-bento: 16px;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	background-color: #f8fafc;
+	font-family: system-ui, -apple-system, sans-serif;
+	color: var(--text-primary);
+}
+
+/* Container do Header */
+.header-container {
+	background-color: var(--bg-card);
+	border-bottom: 1px solid var(--border-color);
+	padding: 16px 24px;
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+/* Alinhamento superior do Header (Logo + Busca) */
+.header-top {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-width: 1200px;
+	margin: 0 auto;
+	align-items: center;
+}
+
+@media (min-width: 768px) {
+	.header-top {
+		flex-direction: row;
+		justify-content: space-between;
+	}
+}
+
+/* Logo */
+.header_img {
+	height: 44px;
+	width: auto;
+	border-radius: 8px;
+	object-fit: cover;
+}
+
+/* Formulário de Busca */
+.search-form {
+	width: 100%;
+	max-width: 500px;
+}
+
+/* Wrapper da barra (Estilo Bento com cantos bem arredondados) */
+.search-wrapper {
+	display: flex;
+	align-items: center;
+	background-color: #f1f5f9;
+	border: 1px solid transparent;
+	border-radius: var(--radius-bento);
+	padding: 4px 8px 4px 16px;
+	transition: all 0.2s ease;
+}
+
+.search-wrapper:focus-within {
+	background-color: #ffffff;
+	border-color: var(--primary-color);
+	box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.search-wrapper input {
+	flex: 1;
+	border: none;
+	background: transparent;
+	padding: 8px 0;
+	font-size: 0.95rem;
+	color: var(--text-primary);
+	outline: none;
+}
+
+.search-wrapper input::placeholder {
+	color: #94a3b8;
+}
+
+/* Botão da Lupa */
+.search-btn {
+	background: none;
+	border: none;
+	font-size: 1.1rem;
+	cursor: pointer;
+	padding: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 12px;
+	transition: background 0.2s;
+}
+
+.search-btn:hover {
+	background-color: #e2e8f0;
+}
+
+/* Navegação por Categorias (Estilo Pílulas Fluídas com scroll horizontal no mobile) */
+.nav-setores {
+	display: flex;
+	gap: 8px;
+	max-width: 1200px;
+	margin: 12px auto 0 auto;
+	overflow-x: auto;
+	padding-bottom: 4px;
+	white-space: nowrap;
+	-webkit-overflow-scrolling: touch;
+}
+
+/* Esconder barra de rolagem padrão para manter o design limpo */
+.nav-setores::-webkit-scrollbar {
+	display: none;
+}
+
+/* Links em formato de pílulas */
+.nav-link {
+	text-decoration: none;
+	color: #64748b;
+	font-size: 0.875rem;
+	font-weight: 500;
+	padding: 8px 16px;
+	border-radius: 20px;
+	background-color: #f1f5f9;
+	transition: all 0.2s ease;
+	text-transform: capitalize;
+}
+
+.nav-link:hover {
+	background-color: #e2e8f0;
+	color: var(--text-primary);
+}
+
+.nav-link.active {
+	background-color: var(--primary-color);
+	color: #ffffff;
+}
+
+/* Layout Geral de Espaçamento */
+.conteudo-principal {
+	min-height: calc(100vh - 200px);
+}
+
+/* Footer Sutil */
+.footer {
+	text-align: center;
+	padding: 24px;
+	font-size: 0.85rem;
+	color: #94a3b8;
+	border-top: 1px solid var(--border-color);
+	background-color: var(--bg-card);
+	margin-top: 40px;
+}

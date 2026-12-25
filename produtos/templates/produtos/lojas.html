@@ -1,0 +1,65 @@
+{% extends 'page.html' %}
+{% load static %}
+
+{% block body %}
+<main class="produtos-container">
+
+<div class="loja-header-bento">
+        <div class="loja-logo-wrapper">
+            <!-- Substitua 'logo-loja.png' pelo nome real do arquivo de imagem do logo da loja -->
+            {% for item in lojas %}
+            {% if forloop.first %}
+            {% with "imagens/lojas/"|add:item.loja.nome|lower|add:".png" as caminho_logo %}
+            <img src="{% static caminho_logo %}" alt="Logo da Loja" class="loja-logo-img">
+            {% endwith %}
+            {% endif %}
+            {% endfor %}
+            
+        </div>
+        <div class="loja-header-info">
+            <h1 class="loja-header-titulo">Produtos Disponíveis</h1>
+            <p class="loja-header-subtitulo">Confira o catálogo completo desta loja abaixo.</p>
+        </div>
+    </div>
+
+    <div class="bento-produtos-grid">
+    {% for item in lojas %}
+        <!-- O loop cria os cards. Usaremos CSS para fazer alguns deles ficarem maiores -->
+        <div class="produto-card {% if item.em_promocao %}produto-destaque{% endif %}"> 
+            <div class="produto-imagem-wrapper">
+                <!-- Substitua pelo campo real de imagem do seu model quando tiver (ex: item.imagem.url) -->
+                 {% with "imagens/lojas/produtos/"|add:item.loja.setor|add:"/"|add:item.nome|lower|add:".png" as caminho_produto %}
+
+    <!-- 
+    http://127.0.0.1:8000/static/imagens/lojas/produtos/mercado/parafuso%20fusca.png
+     -->
+
+                <img src="{% static caminho_produto %}" alt="{{ item.nome }}" class="produto-img">
+                 {% endwith %}
+
+                {% if item.em_promocao %}
+                    <span class="badge-promo">PROMO</span>
+                {% endif %}
+            </div>
+
+            <div class="produto-info">
+                <h3 class="produto-nome">{{ item.nome }}</h3>
+                <div class="produto-meta">
+                    <p class="produto-preco">R$ {{ item.preco }}</p>
+                    <p class="produto-preco">R$ {{ item.em_promocao }}</p>
+                    <button class="btn-adicionar" title="Adicionar ao carrinho">
+                        +
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    {% empty %}
+        <div class="sem-produtos">
+            <p>Nenhum produto encontrado para esta loja. 🌟</p>
+            <p>testando</p>
+        </div>
+    {% endfor %} 
+    </div>
+</main>
+{% endblock body %}

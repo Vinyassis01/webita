@@ -1,0 +1,41 @@
+{% extends 'page.html' %}
+{% load static %}
+
+{% block body %}
+<main class="setores-container">
+   {% regroup setores by setor as setores_agrupados %}
+   
+   {% for setor in setores_agrupados %}
+   <!-- Título do Setor -->
+   <div class="setor-cabecalho">
+      <h4 class="setor-titulo">{{ setor.grouper }}</h4>
+   </div>
+
+   <!-- O Bento Grid acontece aqui dentro -->
+   <section class="bento-setor">
+      
+      <!-- Bloco 1: Imagem de Destaque do Setor -->
+      <div class="bento-item destaque-setor">
+         {% with "imagens/"|add:setor.grouper|add:".jpeg" as caminho_imagem %}
+         <img src="{% static caminho_imagem %}" class="img_setor" alt="{{ setor.grouper }}">
+         {% endwith %}
+         <span class="tag-destaque">Explorar {{ setor.grouper }}</span>
+      </div>
+
+      <!-- Blocos Seguintes: Loop de Lojas do Setor -->
+      {% for itens in setor.list %}
+      <div class="bento-item loja-card"> 
+         <p class="loja-nome">{{ itens.nome }}</p>
+         
+         {% with "imagens/"|add:setor.grouper|add:".jpeg" as caminho_imagem %}
+         <img src="{% static caminho_imagem %}" class="img_loja" alt="{{ itens.nome }}">
+         {% endwith %}
+         
+         <a class="btn-loja" href="{% url 'lojas' %}?lojas={{ itens.nome }}">Visitar</a>
+      </div>
+      {% endfor %}
+
+   </section>
+   {% endfor %}
+</main> 
+{% endblock body %}

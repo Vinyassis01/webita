@@ -1,0 +1,40 @@
+{% extends 'admin_lojas/base.html'%}
+
+{% block conteudo %}
+<form method="GET" class="search-form" style="margin-bottom: 20px;">
+    <input type="text" name="search" value="{{ search }}" placeholder="Buscar produto ou loja..." style="padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 4px; width: 300px;">
+    <button type="submit" class="btn btn-primary" style="margin-left: 8px;">Buscar</button>
+    {% if search %}
+        <a href="{% url 'admin_produtos' %}" class="btn" style="margin-left: 8px; background: #95a5a6;">Limpar</a>
+    {% endif %}
+</form>
+
+{% for produto in produtos %}
+<tr>
+    <td>{{ produto.id }}</td>
+    <td>{{ produto.nome }}</td>
+    <td>R$ {{ produto.preco|floatformat:2 }}</td>
+    <td>
+        <span class="badge badge-success">Em estoque</span>
+    </td>
+    <td style="text-align: center;">
+        <a href="{% url 'toggle_destaque' produto.id %}" class="btn-edit" title="{% if produto.produtos_admin.destaque %}Remover destaque{% else %}Marcar destaque{% endif %}">
+            {% if produto.produtos_admin.destaque %}★{% else %}☆{% endif %}
+        </a>
+        <a href="{% url 'toggle_promocao' produto.id %}" class="btn-edit" style="background: {% if produto.produtos_admin.promoção %}#e74c3c{% else %}#f39c12{% endif %};" title="{% if produto.produtos_admin.promoção %}Remover promoção{% else %}Marcar promoção{% endif %}">
+            {% if produto.produtos_admin.promoção %}🔥{% else %}🏷️{% endif %}
+        </a>
+        <a href="{% url 'set_preco_promocional' produto.id %}" class="btn-edit" style="background: #3498db;" title="Definir preço promocional">
+            💲
+        </a>
+        <a href="{% url 'aplicar_promocao' produto.id %}" class="btn-edit" style="background: #27ae60;" title="Aplicar preço promocional ao produto">
+            ✓
+        </a>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5" style="text-align: center; padding: 40px; color: #999;">Nenhum produto encontrado.</td>
+</tr>
+{% endfor %}
+{% endblock %}
